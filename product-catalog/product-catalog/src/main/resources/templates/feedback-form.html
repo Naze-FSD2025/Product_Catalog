@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Feedback Form</title>
+</head>
+<body>
+<h2>Submit Book Feedback</h2>
+<form th:action="@{/saveFeedback}" th:object="${feedbackObj}" method="POST">
+    <label>Name:</label><br/>
+    <input type="text" th:field="*{name}" required/><br/><br/>
+
+    <label>Book Name:</label><br/>
+    <input type="text" th:field="*{bookName}" required/><br/><br/>
+
+    <label>Feedback:</label><br/>
+    <textarea th:field="*{feedback}" rows="4" cols="30" required></textarea><br/><br/>
+
+    <button type="submit">Submit</button>
+</form>
+</body>
+</html>
